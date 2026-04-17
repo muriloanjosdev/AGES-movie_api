@@ -6,9 +6,7 @@ const createReview = async (req, res) => {
     const review = await prisma.review.create({
         data: {
             comment: req.body.comment,
-            stars: req.body.stars,
-            movieId: req.body.movieId,
-            userId: req.body.userId
+            stars: req.body.stars
         }
     })
     res.status(201).json(review)
@@ -48,3 +46,13 @@ module.exports = {
     updateReview,
     deleteReview
 }
+
+/*
+{
+  "comment": "Filme incrível, adorei a fotografia!",
+  "stars": 5,
+  "movieId": "65f1234567890abcdef12345", // ID de um filme que já existe
+  "userId": "65f9876543210fedcba54321"    // ID de um usuário que já existe
+}
+
+*/
