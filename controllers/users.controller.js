@@ -1,7 +1,3 @@
-const { Router } = require('express')
-
-const router = Router()
-
 const { PrismaClient } = require('@prisma/client')
 const prisma = new PrismaClient()
 
@@ -10,8 +6,7 @@ const createUser = async (req, res) => {
     const user = await prisma.user.create({
         data: {
             username: req.body.username,
-            email: req.body.email,
-            password: req.body.director
+            password: req.body.password
         }
     })
     res.status(201).json(user)
@@ -29,8 +24,7 @@ const updateUser = async (req, res) => {
         },
         data: {
             username: req.body.username,
-            email: req.body.email,
-            password: req.body.director
+            password: req.body.password
         }
     })
     res.status(200).json(user)

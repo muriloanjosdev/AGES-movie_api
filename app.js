@@ -18,10 +18,10 @@ app.use(express.json())
 app.use('/users', usersRoutes)
 
 
-// const reviewsRoutes = require('./routes/reviews.routes')
+const reviewsRoutes = require('./routes/reviews.routes')
 
-// app.use(express.json())
-// app.use('/reviews', reviewsRoutes)
+app.use(express.json())
+app.use('/reviews', reviewsRoutes)
 
 
 app.listen(port, () => {
