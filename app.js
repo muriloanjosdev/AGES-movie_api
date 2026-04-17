@@ -5,14 +5,24 @@ const port = 3010
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 
-const moviesRoutes = require('./routes/movies.routes') // importa
+
+const moviesRoutes = require('./routes/movies.routes')
 
 app.use(express.json())
-app.use('/movies', moviesRoutes) // registra
+app.use('/movies', moviesRoutes) 
 
-app.get('/', (req, res) => {
-  res.send('Hello World!')
-})
+
+const usersRoutes = require('./routes/users.routes')
+
+app.use(express.json())
+app.use('/users', usersRoutes)
+
+
+// const reviewsRoutes = require('./routes/reviews.routes')
+
+// app.use(express.json())
+// app.use('/reviews', reviewsRoutes)
+
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`)
