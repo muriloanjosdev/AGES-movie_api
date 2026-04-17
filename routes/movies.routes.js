@@ -5,59 +5,19 @@ const router = Router()
 const { PrismaClient } = require('@prisma/client')
 const prisma = new PrismaClient()
 
-//CRIAR FILME
-router.post('/', async (req, res) => {
 
-  const movie = await prisma.movie.create({
-    data: {
-      title: req.body.title,
-      description: req.body.description,
-      director: req.body.director,
-      year: req.body.year,
-      genre: req.body.genre
-    }
-  })
+//IMPORTA AS FUNCS
+const moviesController = require('../controllers/movies.controller')
 
-  res.status(201).json(movie)
-})
+//ROTAS
+router.post('/', moviesController.createMovie)
 
-//LER TODOS FILMES
-router.get('/', async (req, res) => {
+router.get('/', moviesController.readMovie)
 
-  const movies = await prisma.movie.findMany() 
+router.put('/:id', moviesController.updateMovie)
 
-  res.status(200).json(movies)
-})
+router.delete('/:id', moviesController.deleteMovie)
 
-//EDITAR UM FILME - por id
-router.put('/:id', async (req, res) => {
-
-  const movie = await prisma.movie.update({
-    where: {
-      id: req.params.id
-    },
-    data: {
-      title: req.body.title,
-      description: req.body.description,
-      director: req.body.director,
-      year: req.body.year,
-      genre: req.body.genre
-    }
-  })
-
-  res.status(200).json(movie)
-})
-
-//DELETER UM FILME - por id
-router.delete('/:id', async (req, res) =>{
-  
-  await prisma.movie.delete({ 
-    where: {
-      id: req.params.id
-    }
-  })
-  res.status(200).json({message: "Movie deleted"})
-})
 
 module.exports = router
 
