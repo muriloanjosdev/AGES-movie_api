@@ -46,4 +46,9 @@ const deleteUser = async (req, res) => {
 }
 
 
-module.exports = router
+module.exports = {
+    createUser,
+    readUser,
+    updateUser,
+    deleteUser
+}
