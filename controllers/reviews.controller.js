@@ -6,7 +6,9 @@ const createReview = async (req, res) => {
     const review = await prisma.review.create({
         data: {
             comment: req.body.comment,
-            stars: req.body.stars
+            stars: req.body.stars,
+            movieId: req.body.movieId,
+            userId: req.body.userId
         }
     })
     res.status(201).json(review)

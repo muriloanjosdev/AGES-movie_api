@@ -20,16 +20,25 @@ model Movie {
   director String
   year String
   genre String
+  reviews Review[]
 }
 
 model User {
   id    String @id @default(auto()) @map("_id") @db.ObjectId
   username String @unique
   password  String
+  reviews Review[]
 }
 
 model Review {
   id    String @id @default(auto()) @map("_id") @db.ObjectId
   comment String
   stars Int
+  movie   Movie  @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  movieId String @db.ObjectId
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId  String @db.ObjectId
 }
+
+
+
