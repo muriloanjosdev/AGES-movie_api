@@ -21,3 +21,13 @@ router.delete('/:id', moviesController.deleteMovie)
 
 module.exports = router
 
+
+/*
+{
+  "title": "",
+  "description": "",
+  "director": "",
+  "year": "",
+  "genre": ""
+}
+*/
