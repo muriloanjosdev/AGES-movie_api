@@ -12,7 +12,9 @@ const reviewsController = require('../controllers/reviews.controller')
 //ROTAS
 router.post('/', reviewsController.createReview)
 
-router.get('/', reviewsController.readReview)
+router.get('/movie/:idMovie', reviewsController.readMovieReview)
+
+router.get('/user/:idUser', reviewsController.readUserReview)
 
 router.put('/:id', reviewsController.updateReview)
 
