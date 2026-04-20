@@ -34,3 +34,11 @@ MongoDB user: murilodosanjosdev
 MongoDB pass: grafite134652aventura
 
 */
+
+/*
+
+P2002	- Violação de campo único	Username duplicado no createUser - 	409 Conflict
+P2025	- Registro não encontrado	update, delete ou connect com ID inexistente - 404 Not Found
+P2023	- ObjectId malformado	ID com formato errado (não é um ObjectId válido) - 400 Bad Request
+
+*/

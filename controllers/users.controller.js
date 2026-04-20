@@ -1,42 +1,89 @@
 const { PrismaClient } = require('@prisma/client')
 const prisma = new PrismaClient()
 
-// FUNC CRIA USUARIO
+/**
+ * Cria um novo usuário.
+ * Salva no banco com: username e password.
+ * O username deve ser único — retorna P2002 se já estiver em uso.
+ */
 const createUser = async (req, res) => {
-    const user = await prisma.user.create({
-        data: {
-            username: req.body.username,
-            password: req.body.password
+    try {
+        const user = await prisma.user.create({
+            data: {
+                username: req.body.username,
+                password: req.body.password
+            }
+        })
+        res.status(201).json(user)
+    } catch (error) {
+        if (error.code === 'P2002') {
+            return res.status(409).json({ error: "Username já está em uso" })
         }
-    })
-    res.status(201).json(user)
+        res.status(500).json({ error: "Erro ao criar usuário" })
+    }
 }
-// FUNC LE TODOS USUARIOS
+
+/**
+ * Lista todos os usuários cadastrados.
+ * Retorna um array com todos os usuários do banco.
+ */
 const readUser = async (req, res) => {
-    const user = await prisma.user.findMany()
-    res.status(200).json(user)
+    try {
+        const user = await prisma.user.findMany()
+        res.status(200).json(user)
+    } catch (error) {
+        res.status(500).json({ error: "Erro ao buscar usuários" })
+    }
 }
-// FUNC EDITA USUARIO
+
+/**
+ * Edita um usuário pelo ID.
+ * Atualiza username e password com base no ID da URL.
+ * Apenas retorna P2025 se o ID (24 caracteres) não exeistir.
+ * Retorna P2002 se o novo username já estiver em uso.
+ */
 const updateUser = async (req, res) => {
-    const user = await prisma.user.update({
-        where: {
-            id: req.params.id
-        },
-        data: {
-            username: req.body.username,
-            password: req.body.password
+    try {
+        const user = await prisma.user.update({
+            where: {
+                id: req.params.id
+            },
+            data: {
+                username: req.body.username,
+                password: req.body.password
+            }
+        })
+        res.status(200).json(user)
+    } catch (error) {
+        if (error.code === 'P2025') {
+            return res.status(404).json({ error: "Usuário não encontrado" })
         }
-    })
-    res.status(200).json(user)
+        if (error.code === 'P2002') {
+            return res.status(409).json({ error: "Username já está em uso" })
+        }
+        res.status(500).json({ error: "Erro ao atualizar usuário" })
+    }
 }
-// FUNC DELETA USUARIO
+
+/**
+ * Deleta um usuário pelo ID.
+ * Remove o usuário e todas as suas reviews automaticamente (cascade delete).
+ * Apenas retorna P2025 se o ID (24 caracteres) não exeistir.
+ */
 const deleteUser = async (req, res) => {
-    await prisma.user.delete({
-        where: {
-            id: req.params.id
+    try {
+        await prisma.user.delete({
+            where: {
+                id: req.params.id
+            }
+        })
+        res.status(200).json({ message: "Usuário deletado" })
+    } catch (error) {
+        if (error.code === 'P2025') {
+            return res.status(404).json({ error: "Usuário não encontrado" })
         }
-    })
-    res.status(200).json({ message: "User deleted" })
+        res.status(500).json({ error: "Erro ao deletar usuário" })
+    }
 }
 
 
