@@ -9,7 +9,7 @@ const prisma = new PrismaClient();
 const moviesRoutes = require('./routes/movies.routes')
 
 app.use(express.json())
-app.use('/movies', moviesRoutes) 
+app.use('/movies', moviesRoutes)
 
 
 const usersRoutes = require('./routes/users.routes')
@@ -28,12 +28,6 @@ app.listen(port, () => {
   console.log(`Example app listening on port ${port}`)
 })
 
-/* 
-
-MongoDB user: murilodosanjosdev
-MongoDB pass: grafite134652aventura
-
-*/
 
 /*
 

@@ -2,19 +2,18 @@ const { Router } = require('express')
 
 const router = Router()
 
-const { PrismaClient } = require('@prisma/client')
-const prisma = new PrismaClient()
-
-
 //IMPORTA AS FUNCS
 const moviesController = require('../controllers/movies.controller')
 
+//IMPORTA OS MIDDLEWARES
+const { validateMovie } = require('../middlewares/validation.middleware')
+
 //ROTAS
-router.post('/', moviesController.createMovie)
+router.post('/', validateMovie, moviesController.createMovie)
 
 router.get('/', moviesController.readMovie)
 
-router.put('/:id', moviesController.updateMovie)
+router.put('/:id', validateMovie, moviesController.updateMovie)
 
 router.delete('/:id', moviesController.deleteMovie)
 
