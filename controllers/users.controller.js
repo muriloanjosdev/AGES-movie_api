@@ -1,6 +1,8 @@
 const { PrismaClient } = require('@prisma/client')
 const prisma = new PrismaClient()
 
+const bcrypt = require('bcryptjs')
+
 /**
  * Cria um novo usuário.
  * Salva no banco com: username e password.
@@ -8,10 +10,13 @@ const prisma = new PrismaClient()
  */
 const createUser = async (req, res) => {
     try {
+        const salt = await bcrypt.genSalt(6)
+        const hashedPass = await bcrypt.hash(req.body.password, salt)
+
         const user = await prisma.user.create({
             data: {
                 username: req.body.username,
-                password: req.body.password
+                password: hashedPass
             }
         })
         res.status(201).json(user)
@@ -42,28 +47,28 @@ const readUser = async (req, res) => {
  * Apenas retorna P2025 se o ID (24 caracteres) não exeistir.
  * Retorna P2002 se o novo username já estiver em uso.
  */
-const updateUser = async (req, res) => {
-    try {
-        const user = await prisma.user.update({
-            where: {
-                id: req.params.id
-            },
-            data: {
-                username: req.body.username,
-                password: req.body.password
-            }
-        })
-        res.status(200).json(user)
-    } catch (error) {
-        if (error.code === 'P2025') {
-            return res.status(404).json({ error: "Usuário não encontrado" })
-        }
-        if (error.code === 'P2002') {
-            return res.status(409).json({ error: "Username já está em uso" })
-        }
-        res.status(500).json({ error: "Erro ao atualizar usuário" })
-    }
-}
+// const updateUser = async (req, res) => {
+//     try {
+//         const user = await prisma.user.update({
+//             where: {
+//                 id: req.params.id
+//             },
+//             data: {
+//                 username: req.body.username,
+//                 password: req.body.password
+//             }
+//         })
+//         res.status(200).json(user)
+//     } catch (error) {
+//         if (error.code === 'P2025') {
+//             return res.status(404).json({ error: "Usuário não encontrado" })
+//         }
+//         if (error.code === 'P2002') {
+//             return res.status(409).json({ error: "Username já está em uso" })
+//         }
+//         res.status(500).json({ error: "Erro ao atualizar usuário" })
+//     }
+// }
 
 /**
  * Deleta um usuário pelo ID.
@@ -86,10 +91,39 @@ const deleteUser = async (req, res) => {
     }
 }
 
+const LoginUser = async (req, res) => {
+    try{
+        const username = req.body.username
+        const password = req.body.password
+
+        const user = await prisma.user.findUnique({
+            where: { username: username }
+        })
+
+        //a chegagem é dentro do try pois se o user não for encontrado, o Prisma retorna null e não cai no catch
+        if (!user){
+            return res.status(401).json({ error: "Usuário ou senha incorretos"})
+        }
+
+        //compara a senha digitada com a senha criptografada do banco
+        const isValidPass = await bcrypt.compare(password, user.password)
+
+        if (!isValidPass) {
+            return res.status(401).json({ error: "Usuário ou senha incorretos"})
+        }
+
+        res.status(200).json({ message: "Login realizado com sucesso!"})
+
+    }catch(error){
+        res.status(500).json({error: "Erro ao entrar na conta"})
+    }
+}
+
 
 module.exports = {
     createUser,
     readUser,
-    updateUser,
-    deleteUser
+//    updateUser,
+    deleteUser,
+    LoginUser
 }

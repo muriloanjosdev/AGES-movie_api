@@ -2,9 +2,6 @@ const express = require('express')
 const app = express()
 const port = 3010
 
-const { PrismaClient } = require('@prisma/client');
-const prisma = new PrismaClient();
-
 
 const moviesRoutes = require('./routes/movies.routes')
 

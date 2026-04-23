@@ -11,9 +11,11 @@ const { validateUser } = require('../middlewares/validation.middleware')
 //ROTAS
 router.post('/', validateUser, usersController.createUser)
 
+router.post('/login', validateUser, usersController.LoginUser)
+
 router.get('/', usersController.readUser)
 
-router.put('/:id', validateUser, usersController.updateUser)
+// router.put('/:id', validateUser, usersController.updateUser)
 
 router.delete('/:id', usersController.deleteUser)
 

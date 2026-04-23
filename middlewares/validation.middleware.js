@@ -37,7 +37,7 @@ const validateReview = (req, res, next) => {
 
     if (stars < 1 || stars > 5) {
         return res.status(400).json({
-            error: "stars deve ser um número inteiro de 1 a 5"
+            error: "stars deve ser um número inteiro de 1 a 5"  
         })
     }
 
