@@ -5,7 +5,7 @@ const bcrypt = require('bcryptjs')
 
 /**
  * Cria um novo usuário.
- * Salva no banco com: username e password.
+ * Gera um salt da senha e salva no banco username e hashadPass
  * O username deve ser único — retorna P2002 se já estiver em uso.
  */
 const createUser = async (req, res) => {
@@ -123,7 +123,7 @@ const LoginUser = async (req, res) => {
 module.exports = {
     createUser,
     readUser,
-//    updateUser,
+    //updateUser,
     deleteUser,
     LoginUser
 }
